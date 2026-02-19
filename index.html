@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muslim App</title> 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background: #01241a; color: white; margin: 0; overflow-x: hidden; }
+        .quran-font { font-family: 'Amiri', serif; }
+        .glass { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; }
+        .tab-content { display: none; min-height: 80vh; animation: fadeIn 0.3s ease; }
+        .active-tab { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .nav-item.active { color: #fbbf24; }
+        #first-run-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+        select option { background: #01241a; color: white; }
+        .dedication-box { border: 1px dashed rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.05); }
+        .logo-glow { filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6)); }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 10px; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <div id="first-run-modal">
+        <div class="glass p-8 text-center max-w-sm border-amber-500/50 border w-full mx-4">
+            <img src="https://i.ibb.co/5xcDFGv6/1771543079176.png" alt="Logo" class="w-24 h-24 mx-auto mb-4 logo-glow rounded-full bg-emerald-900/50 p-1">
+            <h2 class="text-xl font-bold text-amber-500 mb-2">مرحباً بك في Muslim App</h2>
+            <p class="text-xs mb-6 opacity-70">اختر محافظتك لضبط المواقيت تلقائياً</p>
+            <select id="user-city" class="w-full p-4 bg-emerald-900 rounded-xl border border-amber-500 mb-6 text-white outline-none text-sm">
+                <option value="Cairo">القاهرة</option>
+                <option value="Alexandria">الإسكندرية</option>
+                <option value="Ismailia">الإسماعيلية</option>
+                <option value="Aswan">أسوان</option>
+                <option value="Asyut">أسيوط</option>
+                <option value="Luxor">الأقصر</option>
+                <option value="Red Sea">البحر الأحمر</option>
+                <option value="Beheira">البحيرة</option>
+                <option value="Beni Suef">بني سويف</option>
+                <option value="Port Said">بورسعيد</option>
+                <option value="South Sinai">جنوب سيناء</option>
+                <option value="Giza">الجيزة</option>
+                <option value="Dakahlia">الدقهلية</option>
+                <option value="Damietta">دمياط</option>
+                <option value="Sohag">سوهاج</option>
+                <option value="Suez">السويس</option>
+                <option value="Sharqia">الشرقية</option>
+                <option value="North Sinai">شمال سيناء</option>
+                <option value="Gharbia">الغربية</option>
+                <option value="Faiyum">الفيوم</option>
+                <option value="Qalyubia">القليوبية</option>
+                <option value="Qena">قنا</option>
+                <option value="Kafr el-Sheikh">كفر الشيخ</option>
+                <option value="Matrouh">مطروح</option>
+                <option value="Monufia">المنوفية</option>
+                <option value="Minya">المنيا</option>
+                <option value="New Valley">الوادي الجديد</option>
+            </select>
+            <button onclick="saveAndStart()" class="w-full bg-amber-500 text-black font-bold py-4 rounded-xl shadow-xl active:scale-95 transition uppercase tracking-tighter">حفظ وابدأ الآن</button>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-emerald-950/90 backdrop-blur-md p-3 flex justify-between items-center border-b border-emerald-800">
+        <div class="flex items-center gap-2">
+            <img src="https://i.ibb.co/5xcDFGv6/1771543079176.png" alt="Logo" class="w-10 h-10 logo-glow">
+            <span class="text-amber-500 text-lg font-bold italic">Muslim App</span>
+        </div>
+        <div id="display-city" class="text-[10px] bg-white/10 px-3 py-1 rounded-full text-emerald-300 italic font-bold uppercase tracking-widest">--</div>
+    </header>
+
+    <div class="max-w-md mx-auto p-4">
+        
+        <section id="home" class="tab-content active-tab">
+            <div class="dedication-box p-4 rounded-2xl mb-4 text-center">
+                <p class="text-[10px] text-amber-400 font-bold mb-1 uppercase tracking-widest">صدقة جارية</p>
+                <p class="quran-font text-sm opacity-90 leading-relaxed">
+                    على روح المغفور لهما بإذن الله تعالى:<br>
+                    <span class="text-amber-500 font-bold">جدي عبده محمد أيوب</span><br>
+                    و<span class="text-amber-500 font-bold">جدي عبدالرحمن عبدالله أيوب</span>
+                </p>
+            </div>
+
+            <div class="glass p-6 text-center mb-4 border-amber-500/20">
+                <div id="date-hijri" class="text-2xl font-bold quran-font text-amber-400">-- رمضان --</div>
+            </div>
+
+            <div class="glass p-4 mb-4 grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 border border-white/10 rounded-xl"><span class="text-[10px] opacity-60">الفجر</span><br><b id="p-fajr" class="text-amber-500 text-sm">--:--</b></div>
+                <div class="p-2 border border-white/10 rounded-xl"><span class="text-[10px] opacity-60">الظهر</span><br><b id="p-dhuhr" class="text-amber-500 text-sm">--:--</b></div>
+                <div class="p-2 border border-white/10 rounded-xl"><span class="text-[10px] opacity-60">العصر</span><br><b id="p-asr" class="text-amber-500 text-sm">--:--</b></div>
+                <div class="p-2 border border-amber-500 bg-amber-500/10 rounded-xl"><span class="text-[10px] text-amber-500">المغرب</span><br><b id="p-maghrib" class="text-amber-400 text-sm">--:--</b></div>
+                <div class="p-2 border border-white/10 rounded-xl"><span class="text-[10px] opacity-60">العشاء</span><br><b id="p-isha" class="text-amber-500 text-sm">--:--</b></div>
+                <div onclick="resetSettings()" class="p-2 bg-emerald-800 rounded-xl flex items-center justify-center cursor-pointer text-xs" title="إعادة ضبط المحافظة">⚙️</div>
+            </div>
+
+            <div class="glass p-5 mb-4 border-r-4 border-amber-500">
+                <p id="dua-text" class="quran-font text-lg text-center leading-relaxed italic">جاري التحميل...</p>
+                <button onclick="nextDua()" class="mt-4 text-[10px] text-emerald-400 w-full text-left font-bold italic">دعاء آخر ↻</button>
+            </div>
+
+            <div class="glass p-5 mb-4 border-l-4 border-emerald-500">
+                <p id="hadith-text" class="quran-font text-sm text-center opacity-80 leading-relaxed italic">جاري التحميل...</p>
+                <button onclick="nextHadith()" class="mt-4 text-[10px] text-amber-500 w-full text-left font-bold italic">حديث آخر ↻</button>
+            </div>
+        </section>
+
+        <section id="quran" class="tab-content">
+            <div class="mb-4">
+                <input type="text" id="surahSearch" onkeyup="filterSurahs()" placeholder="بحث عن سورة..." class="w-full p-3 bg-emerald-900/50 border border-white/10 rounded-xl outline-none text-sm focus:border-amber-500 transition">
+            </div>
+            <div id="surah-container" class="space-y-2 h-[60vh] overflow-y-auto pr-2"></div>
+        </section>
+
+        <section id="sebha" class="tab-content">
+            <div class="flex flex-col items-center justify-center h-[70vh]">
+                <div class="text-amber-500 mb-4 font-bold text-xl italic" id="sebha-text">سبحان الله</div>
+                <div onclick="countSebha()" class="w-64 h-64 rounded-full border-[12px] border-amber-500/20 flex items-center justify-center bg-emerald-900/40 shadow-2xl active:scale-95 transition cursor-pointer relative">
+                    <span id="sebha-counter" class="text-7xl font-bold">0</span>
+                </div>
+                <button onclick="resetSebha()" class="mt-10 bg-red-500/20 text-red-400 px-8 py-2 rounded-full text-xs font-bold uppercase italic">تصفير العداد</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="quran-view" class="fixed inset-0 bg-emerald-950 z-[2500] hidden p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6 sticky top-0 bg-emerald-950 py-4 border-b border-white/10">
+            <h3 id="surah-name" class="text-2xl text-amber-500 font-bold quran-font"></h3>
+            <button onclick="closeQuran()" class="bg-white text-black px-4 py-1 rounded-full text-xs font-bold italic shadow-lg">إغلاق</button>
+        </div>
+        <div id="surah-text" class="quran-font text-3xl text-center leading-[4.5rem] text-emerald-50"></div>
+    </div>
+
+    <nav class="fixed bottom-0 inset-x-0 bg-emerald-950/95 h-20 flex justify-around items-center border-t border-emerald-800 z-[1500]">
+        <button onclick="tab('home')" id="btn-home" class="nav-item active flex flex-col items-center"><span>🏠</span><span class="text-[9px] uppercase font-bold">الرئيسية</span></button>
+        <button onclick="tab('quran')" id="btn-quran" class="nav-item flex flex-col items-center"><span>📖</span><span class="text-[9px] uppercase font-bold">المصحف</span></button>
+        <button onclick="tab('sebha')" id="btn-sebha" class="nav-item flex flex-col items-center"><span>📿</span><span class="text-[9px] uppercase font-bold">السبحة</span></button>
+    </nav>
+
+    <script>
+        let prayerTimes = {};
+        
+        // مصفوفات الأدعية والأحاديث
+        const duas = ["اللهم إنك عفو كريم تحب العفو فاعفُ عني.", "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله.", "اللهم مصرف القلوب صرف قلوبنا على طاعتك.", "يا مقلب القلوب ثبت قلبي على دينك.", "اللهم إني أسألك الهدى والتقى والعفاف والغنى.", "اللهم اغفر لي، وارحمني، واهدني، وعافني، وارزقني.", "اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك.", "اللهم إني أعوذ بك من العجز والكسل، والجبن والهرم والبخل.", "اللهم آتِ نفسي تقواها، وزكّها أنت خير من زكاها.", "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً."];
+        
+        const hadiths = ["عن عثمان بن عفان رضي الله عنه قال: قال رسول الله ﷺ: (خيركم من تعلم القرآن وعلمه) رواه البخاري", "عن أنس بن مالك رضي الله عنه عن النبي ﷺ قال: (لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه) رواه البخاري ومسلم", "عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: (من سلك طريقاً يلتمس فيه علماً سهَّل الله له به طريقاً إلى الجنة) رواه مسلم"];
+
+        function format12h(timeStr) {
+            if(!timeStr) return "--:--";
+            let [hours, minutes] = timeStr.split(':');
+            hours = parseInt(hours);
+            const suffix = hours >= 12 ? 'م' : 'ص';
+            hours = hours % 12 || 12;
+            return `${hours}:${minutes} ${suffix}`;
+        }
+
+        window.onload = function() {
+            const savedCity = localStorage.getItem('userCity');
+            if (!savedCity) {
+                document.getElementById('first-run-modal').style.display = 'flex';
+            } else {
+                initApp(savedCity);
+            }
+            document.getElementById('sebha-counter').innerText = localStorage.getItem('sebhaCount') || 0;
+        };
+
+        function saveAndStart() {
+            const city = document.getElementById('user-city').value;
+            localStorage.setItem('userCity', city);
+            document.getElementById('first-run-modal').style.display = 'none';
+            initApp(city);
+        }
+
+        async function initApp(city) {
+            const cityNameAr = document.querySelector(`#user-city option[value="${city}"]`).innerText;
+            document.getElementById('display-city').innerText = "📍 " + cityNameAr;
+            
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Egypt&method=5`);
+                const d = await res.json();
+                if(d.code === 200) {
+                    prayerTimes = d.data.timings;
+                    document.getElementById('date-hijri').innerText = `${d.data.date.hijri.day} ${d.data.date.hijri.month.ar} ${d.data.date.hijri.year} هـ`;
+                    ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p => {
+                        document.getElementById('p-'+p.toLowerCase()).innerText = format12h(prayerTimes[p]);
+                    });
+                }
+            } catch (e) {
+                console.error("خطأ في الاتصال");
+            }
+            nextDua(); nextHadith(); loadSurahs();
+        }
+
+        function tab(id) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active-tab'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id).classList.add('active-tab');
+            document.getElementById('btn-'+id).classList.add('active');
+        }
+
+        function countSebha() {
+            let count = parseInt(document.getElementById('sebha-counter').innerText) + 1;
+            document.getElementById('sebha-counter').innerText = count;
+            localStorage.setItem('sebhaCount', count);
+            if(navigator.vibrate) navigator.vibrate(40);
+            
+            const athkar = ["سبحان الله", "الحمد لله", "لا إله إلا الله", "الله أكبر"];
+            if(count % 33 === 0) {
+                let currentIdx = athkar.indexOf(document.getElementById('sebha-text').innerText);
+                document.getElementById('sebha-text').innerText = athkar[(currentIdx + 1) % athkar.length];
+            }
+        }
+
+        function resetSebha() {
+            if(confirm("هل تريد تصفير العداد؟")) {
+                document.getElementById('sebha-counter').innerText = 0;
+                localStorage.setItem('sebhaCount', 0);
+            }
+        }
+
+        function nextDua() { document.getElementById('dua-text').innerText = duas[Math.floor(Math.random()*duas.length)]; }
+        function nextHadith() { document.getElementById('hadith-text').innerText = hadiths[Math.floor(Math.random()*hadiths.length)]; }
+        function resetSettings() { localStorage.removeItem('userCity'); location.reload(); }
+
+        let allSurahs = [];
+        async function loadSurahs() {
+            try {
+                const res = await fetch('https://api.alquran.cloud/v1/surah');
+                const d = await res.json();
+                allSurahs = d.data;
+                displaySurahs(allSurahs);
+            } catch (e) { console.log("خطأ في تحميل السور"); }
+        }
+
+        function displaySurahs(surahs) {
+            document.getElementById('surah-container').innerHTML = surahs.map(s => `
+                <div onclick="readSurah(${s.number},'${s.name}')" class="glass p-4 flex justify-between items-center cursor-pointer active:scale-95 transition bg-white/5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 flex items-center justify-center bg-amber-500/20 text-amber-500 rounded-full text-xs font-bold">${s.number}</span>
+                        <span class="font-bold">${s.name}</span>
+                    </div>
+                    <span class="text-amber-500 text-[10px] opacity-70">${s.numberOfAyahs} آية</span>
+                </div>
+            `).join('');
+        }
+
+        function filterSurahs() {
+            const term = document.getElementById('surahSearch').value.toLowerCase();
+            displaySurahs(allSurahs.filter(s => s.name.includes(term)));
+        }
+
+        async function readSurah(id, name) {
+            document.getElementById('quran-view').classList.remove('hidden');
+            document.getElementById('surah-name').innerText = name;
+            document.getElementById('surah-text').innerText = "جاري تحميل الآيات...";
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${id}`);
+                const d = await res.json();
+                document.getElementById('surah-text').innerText = d.data.ayahs.map(a => a.text).join(' ۝ ');
+            } catch (e) {
+                document.getElementById('surah-text').innerText = "حدث خطأ أثناء التحميل.";
+            }
+        }
+
+        function closeQuran() { document.getElementById('quran-view').classList.add('hidden'); }
+    </script>
+</body>
+</html>
